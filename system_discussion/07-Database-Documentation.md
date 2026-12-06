@@ -66,7 +66,7 @@ Cities and municipalities within Nueva Ecija province.
 | Column | Data Type | PK | FK | Nullable | Default | Description |
 |---|---|---|---|---|---|---|
 | `id` | `UUID` | Yes | — | No | `uuid.uuid4` | Primary key |
-| `name` | `VARCHAR(100)` | No | — | No | — | Unique LGU name (e.g., `Cabanatuan City`) |
+| `name` | `VARCHAR(100)` | No | — | No | — |Unique LGU name (e.g., `Cabanatuan City`) |
 | `slug` | `VARCHAR(100)` | No | — | No | — | URL-friendly unique slug (`ix_municipalities_slug`, UNIQUE) |
 | `is_city` | `BOOLEAN` | No | — | No | `false` | `true` for component cities, `false` for municipalities |
 | `center_lat` | `FLOAT` | No | — | No | — | Centroid latitude (WGS84) |
