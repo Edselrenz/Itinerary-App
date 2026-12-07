@@ -170,9 +170,9 @@ Think of a nationwide restaurant chain: an individual **application** is one nei
 #### How does a System work?
 ```mermaid
 flowchart LR
-    C["Client Apps\n(PWA, Android, Windows)"] -->|HTTPS| P["Edge Proxy\n(Cloudflare Worker)"]
-    P -->|Tunnel| S["Backend Server\n(FastAPI)"]
-    S -->|SQL| D[("Database\n(PostgreSQL / SQLite)")]
+    C["Client Apps<br/>(PWA, Android, Windows)"] -->|HTTPS| P["Edge Proxy<br/>(Cloudflare Worker)"]
+    P -->|Tunnel| S["Backend Server<br/>(FastAPI)"]
+    S -->|SQL| D[("Database<br/>(PostgreSQL / SQLite)")]
 ```
 1. **Client Applications** collect user actions (taps, searches, form submissions).
 2. **Networking & Edge Proxies** securely route those requests across the internet.
@@ -2287,13 +2287,13 @@ Think of the difference between a postcard and a **tamper-proof locked steel bri
 ```mermaid
 sequenceDiagram
     autonumber
-    participant C as Client (Browser / App)
-    participant S as Server (Cloudflare / Site)
+    participant C as Client - Browser or App
+    participant S as Server - Cloudflare or Site
 
-    C->>S: Connect on Port 443 ("ClientHello" — supported ciphers)
-    S-->>C: Sends SSL/TLS Certificate + Public Key ("ServerHello")
+    C->>S: Connect on Port 443 (ClientHello - supported ciphers)
+    S-->>C: Sends SSL/TLS Certificate + Public Key (ServerHello)
     C->>C: Verifies certificate with trusted Certificate Authority (CA)
-    C->>S: Key Exchange — both sides derive shared Session Key
+    C->>S: Key Exchange - both sides derive shared Session Key
     C->>S: Encrypted HTTP Request (scrambled ciphertext)
     S-->>C: Encrypted HTTP Response (scrambled ciphertext)
 ```
@@ -2563,7 +2563,7 @@ Think of a clever kitchen assistant who keeps a spare pitcher of iced coffee in 
 #### How does a Service Worker work?
 ```mermaid
 flowchart LR
-    Page["PWA Screen"] --> SW["Service Worker\n(Background Script)"]
+    Page["PWA Screen"] --> SW["Service Worker<br/>(Background Script)"]
     SW -->|Online| Net["Internet / Backend API"]
     Net -->|Fresh Copy + Save| SW
     SW <-->|Offline Fallback| Cache[("Browser Cache Storage")]
@@ -4369,10 +4369,10 @@ Think of a 24/7 front-desk switchboard operator at a company headquarters: custo
 #### How does a Reverse Proxy work?
 ```mermaid
 flowchart LR
-    Apps["Web / Android / Windows"] -->|1 Permanent HTTPS URL| Proxy["Cloudflare Worker\n(Reverse Proxy + KV)"]
+    Apps["Web / Android / Windows"] -->|1 Permanent HTTPS URL| Proxy["Cloudflare Worker<br/>(Reverse Proxy + KV)"]
     Proxy -->|Primary| T1["cloudflared Tunnel"]
     Proxy -.->|Auto Failover| T2["ngrok Tunnel"]
-    T1 --> BE["FastAPI on Laptop\n(127.0.0.1:8000)"]
+    T1 --> BE["FastAPI on Laptop<br/>(127.0.0.1:8000)"]
     T2 --> BE
 ```
 1. Client sends an HTTPS request to `https://my-api.workers.dev/api/v1/places`.
@@ -5469,10 +5469,10 @@ Human programmers rarely write 200 perfect lines on the very first keystroke—t
 #### How does an Agentic Workflow work?
 ```mermaid
 flowchart LR
-    P["1. Plan\n(Read files & requirements)"] --> A["2. Act\n(Edit code / write tests)"]
-    A --> O["3. Observe\n(Run pytest / ng build)"]
+    P["1. Plan<br/>(Read files & requirements)"] --> A["2. Act<br/>(Edit code / write tests)"]
+    A --> O["3. Observe<br/>(Run pytest / ng build)"]
     O -->|Errors Found| A
-    O -->|All Checks Green| H["4. Human Review\n(Inspect Git diff & approve)"]
+    O -->|All Checks Green| H["4. Human Review<br/>(Inspect Git diff & approve)"]
 ```
 1. **Plan**: Read relevant files and confirm [Acceptance Criteria](#what-are-acceptance-criteria).
 2. **Act**: Make targeted edits across the codebase.
@@ -6151,36 +6151,41 @@ An **AI Chatbot** (like **Gemini** in a browser) is an advisor that reads your t
 
 > Here is the direct, complete answer to: **"What technologies are used when creating a PWA and Native applications (Android Mobile & Windows Desktop), how does every single one work, and what is it used for?"**
 
-### Diagram 4: How All Technologies & Developer Applications Fit Together
+### Diagram 1: How All Technologies & Developer Applications Fit Together
 
 ```mermaid
 flowchart TB
     subgraph Apps["1. Developer Applications (What You Open on Your PC)"]
-        VSC["VS Code + Google Antigravity\n(Write, Refactor & Run Agent Tasks)"]
-        GEM["Gemini\n(QA, QC & Testing Review)"]
-        FIG["Figma & Mermaid\n(UI Design & Diagrams)"]
-        DBV["DBeaver & SQL CLI\n(Inspect & Query Databases)"]
-        DOC["Docker Desktop & PowerShell\n(Run Containers & Scripts)"]
+        VSC["VS Code + Google Antigravity<br/>(Write, Refactor & Run Agent Tasks)"]
+        GEM["Gemini<br/>(QA, QC & Testing Review)"]
+        FIG["Figma & Mermaid<br/>(UI Design & Diagrams)"]
+        DBV["DBeaver & SQL CLI<br/>(Inspect & Query Databases)"]
+        DOC["Docker Desktop & PowerShell<br/>(Run Containers & Scripts)"]
     end
 
     subgraph Stack["2. Core Application Technologies (What You Build With)"]
-        PWA["Web / PWA Frontend\nHTML · SCSS · TypeScript\nAngular · Ionic · RxJS · Service Worker · Leaflet"]
-        MOB["Android Hybrid Native\nCapacitor · WebView · Native Plugins\nGradle · JDK · Android SDK · APK Signing"]
-        DESK["Windows Native Desktop\nPython · Flet (Flutter Engine)\nCustom Slippy Map · PyInstaller · Inno Setup"]
-        BE["Backend REST API\nPython · FastAPI · Uvicorn · Pydantic\nSQLAlchemy ORM · Alembic · Argon2id · JWT · SlowAPI"]
+        PWA["Web / PWA Frontend<br/>HTML · SCSS · TypeScript<br/>Angular · Ionic · RxJS · Service Worker · Leaflet"]
+        MOB["Android Hybrid Native<br/>Capacitor · WebView · Native Plugins<br/>Gradle · JDK · Android SDK · APK Signing"]
+        DESK["Windows Native Desktop<br/>Python · Flet (Flutter Engine)<br/>Custom Slippy Map · PyInstaller · Inno Setup"]
+        BE["Backend REST API<br/>Python · FastAPI · Uvicorn · Pydantic<br/>SQLAlchemy ORM · Alembic · Argon2id · JWT · SlowAPI"]
     end
 
     subgraph Infra["3. Databases, Edge Proxy & Distribution (Where It Runs)"]
-        DB[("PostgreSQL (Primary)\n& SQLite (Local Fallback)")]
-        EDGE["Cloudflare Worker + KV\n& cloudflared / ngrok Tunnels"]
-        DIST["GitHub Pages (Web/PWA)\nSigned Android APK\nWindows Setup.exe"]
+        DB[("PostgreSQL (Primary)<br/>& SQLite (Local Fallback)")]
+        EDGE["Cloudflare Worker + KV<br/>& cloudflared / ngrok Tunnels"]
+        DIST["GitHub Pages (Web/PWA)<br/>Signed Android APK<br/>Windows Setup.exe"]
     end
 
     Apps --> Stack
     PWA --> DIST
-    PWA -->|Wrapped by| MOB --> DIST
+    PWA -->|Wrapped by| MOB
+    MOB --> DIST
     DESK --> DIST
-    PWA & MOB & DESK -->|HTTPS JSON| EDGE --> BE --> DB
+    PWA -->|HTTPS JSON| EDGE
+    MOB -->|HTTPS JSON| EDGE
+    DESK -->|HTTPS JSON| EDGE
+    EDGE --> BE
+    BE --> DB
 ```
 
 ## A. Programming Languages
@@ -6882,32 +6887,32 @@ The **frontend** is the entire visual and interactive surface a user touches —
 - **UI (User Interface)** is how it looks (colors, typography, spacing, icons).
 - **UX (User Experience)** is how it feels (fast loading, offline resilience, unsaved-changes warnings, and clear feedback when a network request is loading or fails).
 
-### Diagram 1: General Multi-Platform Web & Native Architecture
+### Diagram 2: General Multi-Platform Web & Native Architecture
 
 ```mermaid
 flowchart LR
-    User(["User"]) --> FE["Frontend Client\n(Web PWA, Android APK,\nor Windows Desktop App)"]
-    FE -->|HTTPS JSON| Proxy["Edge Reverse Proxy\n(Cloudflare Worker + KV)"]
-    Proxy -->|Tunnel| BE["Backend REST API\n(FastAPI + Uvicorn)"]
-    BE -->|ORM| DB[("Relational Database\n(PostgreSQL / SQLite)")]
-    BE -.->|Optional / Fallback| Ext["External Services\n(Maps, Routing, OAuth)"]
+    User(["User"]) --> FE["Frontend Client<br/>(Web PWA, Android APK,<br/>or Windows Desktop App)"]
+    FE -->|HTTPS JSON| Proxy["Edge Reverse Proxy<br/>(Cloudflare Worker + KV)"]
+    Proxy -->|Tunnel| BE["Backend REST API<br/>(FastAPI + Uvicorn)"]
+    BE -->|ORM| DB[("Relational Database<br/>(PostgreSQL / SQLite)")]
+    BE -.->|Optional / Fallback| Ext["External Services<br/>(Maps, Routing, OAuth)"]
 ```
 
 ## B. How a Frontend Screen Processes a User Action
 
-### Diagram 2: Frontend-to-Backend Request Lifecycle (Example: Searching Nearby Cafes)
+### Diagram 3: Frontend-to-Backend Request Lifecycle (Example: Searching Nearby Cafes)
 
 ```mermaid
 sequenceDiagram
     autonumber
     participant U as User
-    participant UI as Search Screen (Angular / Flet)
+    participant UI as Search Screen - Angular or Flet
     participant Int as HTTP Interceptor / API Client
     participant Proxy as Cloudflare Worker
     participant API as FastAPI Backend
     participant DB as PostgreSQL / SQLite
 
-    U->>UI: Types "coffee" and taps Search
+    U->>UI: Types 'coffee' and taps Search
     UI->>Int: GET /api/v1/places?q=coffee
     Int->>Proxy: Attaches Bearer JWT header (if logged in)
     Proxy->>API: Forwards request via active tunnel
@@ -6915,7 +6920,7 @@ sequenceDiagram
     DB-->>API: Returns matching rows
     API-->>Proxy: 200 OK JSON list
     Proxy-->>Int: 200 OK JSON (CORS headers added)
-    Int-->>UI: Delivers typed Place[] data
+    Int-->>UI: Delivers typed Place list data
     UI-->>U: Renders Cafe cards & map pins on screen
 ```
 
@@ -6977,29 +6982,33 @@ def get_trip(
 
 ## A. How One Backend Powers Three Completely Different App Types
 
-### Diagram 3: Multi-Platform Client & Shared Backend Topology
+### Diagram 4: Multi-Platform Client & Shared Backend Topology
 
 ```mermaid
 flowchart TB
     subgraph Devices["Runs Locally on User Devices (Offline-Capable)"]
-        Browser["Web Browser (PWA)\nHosted on GitHub Pages\nService Worker + IndexedDB"]
-        Phone["Android Phone (.apk)\nCapacitor WebView + Native Plugins\nHardware GPS + Android Keystore"]
-        PC["Windows Laptop (.exe)\nPython Flet + PyInstaller + Inno Setup\nCustom Slippy Map + %LOCALAPPDATA%"]
+        Browser["Web Browser (PWA)<br/>Hosted on GitHub Pages<br/>Service Worker + IndexedDB"]
+        Phone["Android Phone (.apk)<br/>Capacitor WebView + Native Plugins<br/>Hardware GPS + Android Keystore"]
+        PC["Windows Laptop (.exe)<br/>Python Flet + PyInstaller + Inno Setup<br/>Custom Slippy Map + %LOCALAPPDATA%"]
     end
 
     subgraph Network["Edge Proxy & Encrypted Tunnels"]
-        Worker["Cloudflare Worker (Permanent HTTPS URL)\n+ Cloudflare KV (Active Tunnels & 24h Cache)"]
-        Tunnel["Primary: cloudflared  |  Backup: ngrok"]
+        Worker["Cloudflare Worker (Permanent HTTPS URL)<br/>+ Cloudflare KV (Active Tunnels & 24h Cache)"]
+        Tunnel["Primary: cloudflared / Backup: ngrok"]
     end
 
     subgraph Origin["Server Host (Local Workstation or Docker Container)"]
         API["FastAPI + Uvicorn (:8000)"]
-        DB[("PostgreSQL 16 (Docker :5432)\nor Automatic SQLite 3 Fallback")]
+        DB[("PostgreSQL 16 (Docker :5432)<br/>or Automatic SQLite 3 Fallback")]
     end
 
-    Browser & Phone & PC -->|HTTPS JSON| Worker
+    Browser -->|HTTPS JSON| Worker
+    Phone -->|HTTPS JSON| Worker
+    PC -->|HTTPS JSON| Worker
     PC -.->|Direct Local Dev| API
-    Worker --> Tunnel --> API --> DB
+    Worker --> Tunnel
+    Tunnel --> API
+    API --> DB
 ```
 
 ## B. Why Distributing a PWA Differs from Distributing Native Apps
@@ -7039,8 +7048,13 @@ Beginners often assume all AI tools work the same way. In modern development, we
 
 ```mermaid
 flowchart LR
-    S1["1. Plan\n& Scope"] --> S2["2. Architecture\n& DB Schema"] --> S3["3. UI Design\n(Figma)"] --> S4["4. Build\n(VS Code + Agent)"]
-    S4 --> S5["5. QA & QC\n(Tests + Gemini)"] --> S6["6. Document\n(Markdown/Mermaid)"] --> S7["7. Release\n(CI/CD)"] --> S8["8. Maintain\n& Secure"]
+    S1["1. Plan<br/>& Scope"] --> S2["2. Architecture<br/>& DB Schema"]
+    S2 --> S3["3. UI Design<br/>(Figma)"]
+    S3 --> S4["4. Build<br/>(VS Code + Agent)"]
+    S4 --> S5["5. QA & QC<br/>(Tests + Gemini)"]
+    S5 --> S6["6. Document<br/>(Markdown / Mermaid)"]
+    S6 --> S7["7. Release<br/>(CI/CD)"]
+    S7 --> S8["8. Maintain<br/>& Secure"]
     S8 -.->|Next Version| S1
 ```
 
@@ -7048,21 +7062,21 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    Goal["1. Receive Prompt\n& Constraints"] --> Read["2. Read Files\n& Inspect Context"]
-    Read --> Plan["3. Plan Changes\n& Clarify Questions"]
+    Goal["1. Receive Prompt<br/>& Constraints"] --> Read["2. Read Files<br/>& Inspect Context"]
+    Read --> Plan["3. Plan Changes<br/>& Clarify Questions"]
     Plan --> Edit["4. Edit / Write Code"]
-    Edit --> Run["5. Run Real Tests\n(Pytest / Vitest / Lint)"]
-    Run -->|Failure| Fix["6. Read Traceback\n& Fix Root Cause"]
+    Edit --> Run["5. Run Real Tests<br/>(Pytest / Vitest / Lint)"]
+    Run -->|Failure| Fix["6. Read Traceback<br/>& Fix Root Cause"]
     Fix --> Edit
-    Run -->|All Green| Report["7. Report Verified Result\nto Human Developer"]
+    Run -->|All Green| Report["7. Report Verified Result<br/>to Human Developer"]
 ```
 
 ### Diagram 7: Multi-Agent Workflow with Human-in-the-Loop Supervision
 
 ```mermaid
 flowchart TB
-    Human(["Human Developer\n(Sets Goals, Reviews Diffs, Owns Secrets & Releases)"])
-    Agent["Coordinator Agent\n(Google Antigravity in VS Code)"]
+    Human(["Human Developer<br/>(Sets Goals, Reviews Diffs, Owns Secrets & Releases)"])
+    Agent["Coordinator Agent<br/>(Google Antigravity in VS Code)"]
     Human <-->|Approvals & Feedback| Agent
 
     subgraph Specialists["Specialized Workflow Hats"]
@@ -7074,22 +7088,30 @@ flowchart TB
         R5["Documentation"]
     end
 
-    Agent --> R1 & R2 & R3 & R4 & R5
-    R1 & R2 & R3 & R4 & R5 -->|Verified Outputs| Agent
+    Agent --> R1
+    Agent --> R2
+    Agent --> R3
+    Agent --> R4
+    Agent --> R5
+    R1 -->|Verified Outputs| Agent
+    R2 -->|Verified Outputs| Agent
+    R3 -->|Verified Outputs| Agent
+    R4 -->|Verified Outputs| Agent
+    R5 -->|Verified Outputs| Agent
 ```
 
 ### Diagram 8: Complete Developer Toolkit Workflow
 
 ```mermaid
 flowchart LR
-    Figma["1. Figma & Mermaid\n(Design & Blueprints)"] --> Editor["2. VS Code +\nGoogle Antigravity"]
-    Editor --> Term["3. PowerShell /\nWindows Terminal"]
-    Term --> Docker["4. Docker Desktop\n(PostgreSQL Server)"]
-    Docker <--> DBeaver["5. DBeaver & SQL CLI\n(DB Clients)"]
-    Term --> Swagger["6. FastAPI & Swagger UI\n(Live API Testing)"]
-    Term --> QA["7. Pytest, Vitest,\nPlaywright & Gemini"]
-    Editor --> Git["8. Git & GitHub\n(Actions CI/CD)"]
-    Git --> Ship["9. GitHub Pages (PWA)\nCloudflare Worker\nAndroid APK & Setup.exe"]
+    Figma["1. Figma & Mermaid<br/>(Design & Blueprints)"] --> Editor["2. VS Code +<br/>Google Antigravity"]
+    Editor --> Term["3. PowerShell /<br/>Windows Terminal"]
+    Term --> Docker["4. Docker Desktop<br/>(PostgreSQL Server)"]
+    Docker <--> DBeaver["5. DBeaver & SQL CLI<br/>(DB Clients)"]
+    Term --> Swagger["6. FastAPI & Swagger UI<br/>(Live API Testing)"]
+    Term --> QA["7. Pytest, Vitest,<br/>Playwright & Gemini"]
+    Editor --> Git["8. Git & GitHub<br/>(Actions CI/CD)"]
+    Git --> Ship["9. GitHub Pages (PWA)<br/>Cloudflare Worker<br/>Android APK & Setup.exe"]
 ```
 
 ## B. Four Golden Rules for Working Safely with AI Agents
@@ -7108,11 +7130,12 @@ Here is what you will build by the end of this 10-step tutorial:
 
 ```mermaid
 flowchart LR
-    Phone["Any Phone or Browser\n(Anywhere on Internet)"] -->|HTTPS Request| Worker["Cloudflare Worker\n(Permanent *.workers.dev URL\n+ 24h KV Cache)"]
-    Worker -->|Primary Tunnel| CF["cloudflared\n(*.trycloudflare.com)"]
-    Worker -->|Backup Tunnel| NG["ngrok\n(*.ngrok-free.dev)"]
-    CF & NG -->|Forwards to 127.0.0.1:8000| Uvicorn["Your Laptop:\nFastAPI + Uvicorn (:8000)"]
-    Uvicorn -->|SQLAlchemy ORM| PG[("Your Laptop:\nPostgreSQL 16 in Docker (:5432)\nor SQLite Fallback")]
+    Phone["Any Phone or Browser<br/>(Anywhere on Internet)"] -->|HTTPS Request| Worker["Cloudflare Worker<br/>(Permanent your-api.workers.dev URL<br/>+ 24h KV Cache)"]
+    Worker -->|Primary Tunnel| CF["cloudflared<br/>(your-tunnel.trycloudflare.com)"]
+    Worker -->|Backup Tunnel| NG["ngrok<br/>(your-backup.ngrok-free.dev)"]
+    CF -->|"Forwards to 127.0.0.1:8000"| Uvicorn["Your Laptop:<br/>FastAPI + Uvicorn (:8000)"]
+    NG -->|"Forwards to 127.0.0.1:8000"| Uvicorn
+    Uvicorn -->|SQLAlchemy ORM| PG[("Your Laptop:<br/>PostgreSQL 16 in Docker (:5432)<br/>or SQLite Fallback")]
 ```
 
 ---
